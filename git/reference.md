@@ -109,8 +109,20 @@ After staging you **commit** file(s) so you can have a "snapshot" of the file to
 $ git commit -m "<descriptive message>"
 ```
 
+## Amending a Commit
+
+### Change the contents only, keep the message 
+```bash
+$ git commit --amend --no-edit
+```
+
+### Change the message, keep the contents
+```bash
+$ git commit --amend -m "new message"
+```
+
 # log
-Returns list of commits made in a repo along wih the author, datetime, and message 
+Returns list of commits made in a repo along with the author, datetime, and message 
 
 Controls: 
 - **q** quit
@@ -126,7 +138,9 @@ $ git log -n <int>
 ```
 
 ## Don't use pager
+```bash
 $ git --no-pager log 
+```
 
 ## Commit Hash
 A unique identifier for each commit. For convenience, you can just use the first 7 characters to refer to it within Git. They're created using SHA-1, so sometimes commit hashes are also called **SHAs**. 
@@ -203,6 +217,11 @@ $ git branch -d <branch_name>
 $ git switch <branch_name>
 ```
 
+## Make a local branch from a remote branch
+```bash
+$ git branch <branch> origin/<branch>
+```
+
 ### checkout 
 git checkout is the old way to switch branches. You can still use it for restoring a different version of a file, though. 
 
@@ -235,20 +254,33 @@ To use rebase to bring changes from main onto a current branch:
 $ git rebase main
 ``` 
 
+# Restore
+Revert edits in specific files before committing or unstages changes you no longer want in your next commit
+
+## Revert file (deletes unstaged changes for good) 
+```bash
+$ git restore <path-to-file>
+```
+
+## Unstage file (but keep changes) 
+```python
+$ git restore --staged <path-to-file>
+```
+
 # Reset
 
 ## Soft
 Goes back to a previous commit while keeping all changes. Committed changes are uncommitted and staged, while uncommitted changes remain staged or unstaged like they were before. 
 
 ```bash
-git reset --soft <commit_hash> 
+$ git reset --soft <commit_hash> 
 ```
 
 ## Hard
 --hard makes you working directory and staging area match the given commit exactly. You will lose any local changes. **Be very, very careful with this!!** 
 
 ```bash
-git reset --hard <commit_hash>
+$ git reset --hard <commit_hash>
 ``` 
 
 # Remote 
@@ -283,6 +315,13 @@ Brings the actual file changes, not just the metadata like fetch
 $ git pull
 
 $ git pull origin <branch_name> 
+```
+
+## Clone
+Creates a local copy of an existing remote Git repository including its files, branches, and full commit history, while automatically configuring a remote link (usually named origin) back to the source
+
+```bash
+$ git clone <url-or-path> [<directory>]
 ```
 
 ### Pull Requests 
