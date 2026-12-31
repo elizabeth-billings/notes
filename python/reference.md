@@ -279,9 +279,9 @@ print(2 != 3) # True
 score = 7
 msg = None 
 
-if (score >= 8):
+if score >= 8:
     msg = "Good job!"
-elif (score >= 6):
+elif score >= 6:
     msg = "Keep trying!"
 else:
     msg = "Give up."
